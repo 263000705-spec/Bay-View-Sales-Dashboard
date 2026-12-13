@@ -1,0 +1,67 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name=claude:viewport-fit-sides content=cover><style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-right:env(safe-area-inset-right,0px);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}</style><style>.md-table{overflow-x:auto}@media print{.md-table{overflow-x:visible}}</style><style>:root{color-scheme:light dark;--md-bg:#fff;--md-text:rgba(0,0,0,.8);--md-muted:rgba(0,0,0,.6);--md-fill:rgba(0,0,0,.04);--md-fill-strong:rgba(0,0,0,.06);--md-rule:rgba(0,0,0,.1);--md-rule-strong:rgba(0,0,0,.16);--md-link:hsl(210 100% 45%)}@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){--md-bg:#0d0d0d;--md-text:rgba(255,255,255,.85);--md-muted:rgba(255,255,255,.6);--md-fill:rgba(255,255,255,.06);--md-fill-strong:rgba(255,255,255,.09);--md-rule:rgba(255,255,255,.14);--md-rule-strong:rgba(255,255,255,.22);--md-link:hsl(210 100% 72%)}}:root[data-theme="dark"]{color-scheme:dark;--md-bg:#0d0d0d;--md-text:rgba(255,255,255,.85);--md-muted:rgba(255,255,255,.6);--md-fill:rgba(255,255,255,.06);--md-fill-strong:rgba(255,255,255,.09);--md-rule:rgba(255,255,255,.14);--md-rule-strong:rgba(255,255,255,.22);--md-link:hsl(210 100% 72%)}:root[data-theme="light"]{color-scheme:light}@media print{:root,:root[data-theme="dark"]{color-scheme:light;--md-bg:#fff;--md-text:rgba(0,0,0,.8);--md-muted:rgba(0,0,0,.6);--md-fill:rgba(0,0,0,.04);--md-fill-strong:rgba(0,0,0,.06);--md-rule:rgba(0,0,0,.1);--md-rule-strong:rgba(0,0,0,.16);--md-link:hsl(210 100% 45%)}}body{background:var(--md-bg);color:var(--md-text);max-width:720px;margin:0 auto;padding:32px;display:flex;flex-direction:column;gap:10px;font:14px/1.55 -apple-system,BlinkMacSystemFont,'SF Pro','Segoe UI',sans-serif;overflow-wrap:break-word}body>:first-child{margin-top:0}h1,h2,h3,h4,h5,h6{margin:6px 0 0;line-height:1.25;font-weight:600;text-wrap:balance}h1{font-size:1.35em}h2{font-size:1.15em;color:var(--md-muted)}h3,h4,h5,h6{font-size:1em}p,ul,ol,blockquote,table,pre,hr{margin:0}strong{font-weight:600}a{color:var(--md-link);text-decoration:none}a:hover{text-decoration:underline}ul,ol{display:flex;flex-direction:column;gap:6px;padding-inline-start:22px}ul{list-style:disc}ol{list-style:decimal}li[dir]{text-align:start}:is(li,td,th)>*+:is(p,ul,ol,blockquote){margin-top:6px}blockquote{display:flex;flex-direction:column;gap:10px;border-inline-start:2px solid var(--md-rule);padding-inline-start:10px;color:var(--md-muted)}:not(pre)>code{background:var(--md-fill);padding:1px 3px;border-radius:4px;font:.92em 'SF Mono',ui-monospace,Menlo,Consolas,monospace}a>code{background:none;color:inherit}pre{background:var(--md-fill);padding:10px 12px;border-radius:6px;overflow-x:auto;font:12px/1.5 'SF Mono',ui-monospace,Menlo,Consolas,monospace;margin-block:4px}pre code{background:none;padding:0;font:inherit}[dir=rtl] pre{direction:ltr;text-align:left}[dir=rtl] code{direction:ltr;unicode-bidi:isolate}table{width:100%;border-collapse:separate;border-spacing:2px;font:inherit}th,td{padding:6px 8px;border-radius:3px;text-align:start;vertical-align:top}th{background:var(--md-fill-strong);font-weight:600}td{background:var(--md-fill)}:is(th,td) :not(pre)>code{background:transparent}hr{border:0;border-top:1px solid var(--md-rule-strong);margin-block:10px}img{max-width:100%;height:auto;border-radius:4px}</style>
+</head><body>
+<h1>Project 4: Sales Dashboard for Bay View Fish &amp; Frozen Foods</h1>
+<h2>Problem</h2>
+<p>Staff record daily quantity and value for frozen shrimp, fish fillets, fish fingers, chicken nuggets and ready-to-cook kebabs. The owner needs to compare products, spot changing demand and plan purchasing and freezer space.</p>
+<h2>Solution</h2>
+<p>One workbook, <code>BayView_Sales_Dashboard.xlsx</code>:</p>
+<div class="md-table" role="group" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Sheet</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dashboard</td>
+<td>Daily and monthly totals, leading product, comparison, demand status, freezer plan, charts</td>
+</tr>
+<tr>
+<td>Daily Entry</td>
+<td>Staff records sales</td>
+</tr>
+<tr>
+<td>Products</td>
+<td>Units, pack weights, reference prices, stock days, freezer capacity</td>
+</tr>
+<tr>
+<td>Daily Summary</td>
+<td>Day-by-day sales for the selected month</td>
+</tr>
+<tr>
+<td>Monthly Summary</td>
+<td>Monthly value and quantity by product</td>
+</tr>
+<tr>
+<td>Guide</td>
+<td>Instructions</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2>Method</h2>
+<ul>
+<li>Products are compared by sales value (BDT), because kg and packs cannot be added together.</li>
+<li>Demand compares the last 30 days of quantity with the previous 30. +5% or more is Rising; -5% or less is Falling.</li>
+<li>Suggested stock = last 30 days quantity / 30 x stock days x (1 + change).</li>
+<li>Freezer space is estimated by weight (stock x kg per unit).</li>
+</ul>
+<h2>Findings (sample data, Sep to Nov 2026)</h2>
+<ul>
+<li>November sales were BDT 2,073,600. Frozen Shrimp led with 30.7%.</li>
+<li>Shrimp demand rose 6.6%: buy more and give it more freezer space.</li>
+<li>Kebab demand fell 14.7%: buy less and free up its space.</li>
+<li>Fillets, fish fingers and nuggets were stable.</li>
+<li>A 7-day stock plan needs 645 kg, about 81% of an 800 kg freezer.</li>
+</ul>
+<h2>Limitations</h2>
+<p>All data is made up for demonstration. The plan does not track stock on hand, and freezer capacity by weight ignores packaging volume.</p>
+<h2>Web dashboard and report</h2>
+<ul>
+<li>Web dashboard (<code>index.html</code>): <a href="https://claude.ai/artifact/DkDJ7NwtHj1zchcbRUhhdA">https://claude.ai/artifact/DkDJ7NwtHj1zchcbRUhhdA</a></li>
+<li>Project report: <a href="https://claude.ai/artifact/3UBAYnbQ1pWbY7vSw8BohQ">https://claude.ai/artifact/3UBAYnbQ1pWbY7vSw8BohQ</a></li>
+</ul>
+<p><code>index.html</code> is a snapshot of the sample data and does not update from the workbook.</p>
+
+</body></html>
